@@ -282,6 +282,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .p-body h3 { font-size: 1.15rem; margin: 0; }
 .blurb { margin: 0; color: var(--muted); font-size: .92rem; }
 .p-meta { font-size: .88rem; color: var(--muted); }
+.watch {
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 0;
+  background: none;
+  color: var(--cyan-d);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
 .example-note {
   margin: 2px 0 0;
   font-size: .75rem;
@@ -307,13 +318,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stars { margin: 0 0 8px; color: #7a5b00; letter-spacing: .08em; font-size: 1.05rem; }
 
 /* Picture backgrounds. The class is "t-" plus the category in lowercase.
-   Desk, Tech, Fidget, Figure, Custom, Cables, Gifts, and Home are ready. A new category uses purple
+   Desk, Tech, Fidget, Figure, Custom, Christmas, Cables, Gifts, and Home are ready. A new category uses purple
    unless you add a matching rule here. */
 .t-desk { background: linear-gradient(135deg, #c8f6fb, #14c4d4); }
 .t-fidget { background: linear-gradient(135deg, #f7f7f8, #2c2c33); }
 .t-figure { background: linear-gradient(135deg, #ffe8c7, #ff8a3d); }
 .t-tech { background: linear-gradient(135deg, #ddd6ff, #6d56e8); }
 .t-custom { background: linear-gradient(135deg, #e7f9fc, #14c4d4); }
+.t-christmas { background: linear-gradient(135deg, #e7f8ea, #1f8a4c); }
 .t-cables { background: linear-gradient(135deg, #ffe0c2, #ff8a3d); }
 .t-gifts { background: linear-gradient(135deg, #ffd0e2, #ff4d8d); }
 .t-home { background: linear-gradient(135deg, #d9f5c8, #5cb85c); }
@@ -495,6 +507,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-align: center;
 }
 .toast.show { transform: translate(-50%, 0); }
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 14, 25, .72);
+}
+.video-modal[hidden] { display: none; }
+.video-dialog {
+  position: relative;
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow);
+}
+.video-dialog h2 { font-size: 1.25rem; margin: 0 36px 12px 0; }
+.video-dialog .icon-btn { position: absolute; top: 12px; right: 12px; }
+.video-dialog video { width: 100%; height: auto; border-radius: 12px; background: #111; display: block; }
 .noscript {
   margin: 0;
   padding: 12px 16px;

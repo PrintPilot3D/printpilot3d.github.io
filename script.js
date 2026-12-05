@@ -73,6 +73,9 @@ const YOUTUBE_LINK = "https://www.youtube.com/@PrintPilot3D-p1t/shorts";
    payLink   – optional card payment link for one item, with no ?source=app.
                Only https links on ziina.com (including pay.ziina.com) or
                buy.stripe.com / checkout.stripe.com are used.
+   video     – optional shop video, like "videos/ribbed-reindeer.mp4".
+               It must be a file on this site. A Watch video button opens it.
+   badge     – optional short label on the photo, like "Christmas".
    blurb     – one short sentence about the print
    example   – true shows an EXAMPLE label.
                Change it to false when this is a real print you are selling.
@@ -205,6 +208,24 @@ const PRODUCTS = [
     imageAlt: "White 3D-printed stand with a black QR code and a small globe",
     payLink: "https://pay.ziina.com/printpilot3d123/xq42IzonC",
     blurb: "Your own QR code 3D-printed on a stand, with any logo you want. Great for shops, socials, Wi-Fi or a website.",
+    example: false,
+  },
+  {
+    id: "ribbed-reindeer",
+    name: "Ribbed Reindeer",
+    category: "Christmas",
+    colour: "White",
+    price: 30,
+    stock: 4,
+    icon: "cube",
+    image: "images/ribbed-reindeer-1.jpg",
+    imageAlt: "White 3D-printed ribbed reindeer with branching antlers, front view",
+    image2: "images/ribbed-reindeer-2.jpg",
+    image2Alt: "White 3D-printed ribbed reindeer, side view",
+    video: "videos/ribbed-reindeer.mp4",
+    badge: "Christmas",
+    payLink: "https://pay.ziina.com/printpilot3d123/hHuPAq2dc",
+    blurb: "A 3D-printed reindeer with a ribbed body, branching antlers and a fluffy tail. A festive decoration for your desk, shelf or tree table.",
     example: false,
   },
 ];
@@ -381,6 +402,9 @@ function safeImage(src) {
 }
 function productImage(p) {
   return safeImage(p && p.image);
+}
+function productVideo(p) {
+  return safeImage(p && p.video);
 }
 function productArt(p, swap) {
   const src = productImage(p);
@@ -576,6 +600,7 @@ function renderGrid() {
     return `
     <article class="product" data-id="${esc(p.id)}">
       <div class="thumb ${categoryClass(p.category)}${productImage(p) ? " has-photo" : ""}${safeImage(p.image2) ? " has-swap" : ""}">
+        ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
         ${p.example ? '<span class="tag">EXAMPLE</span>' : ""}
         <div class="art">${productArt(p, true)}</div>
       </div>
@@ -583,6 +608,7 @@ function renderGrid() {
         <h3>${esc(p.name)}</h3>
         <p class="blurb">${esc(p.blurb)}</p>
         <div class="p-meta">${esc(p.category)} · ${esc(p.colour)}</div>
+        ${productVideo(p) ? `<button type="button" class="watch" data-video="${esc(p.id)}">Watch video</button>` : ""}
         ${p.example ? '<p class="example-note">Sample to replace</p>' : ""}
         <div class="p-foot">
           <div class="price">${esc(money(priceOf(p)).replace(` ${SHOP.currency}`, ""))} <small>${esc(SHOP.currency)}</small></div>
@@ -896,6 +922,29 @@ function handleCustom(e) {
 }
 
 let toastTimer;
+function openProductVideo(id) {
+  const p = byId(id);
+  const src = productVideo(p);
+  const modal = $("#videoModal");
+  const video = $("#productVideo");
+  if (!p || !src || !modal || !video) return;
+  $("#videoTitle").textContent = p.name;
+  video.poster = productImage(p);
+  video.src = src;
+  modal.hidden = false;
+  document.body.classList.add("lock");
+  $("#videoClose").focus();
+}
+function closeProductVideo() {
+  const modal = $("#videoModal");
+  const video = $("#productVideo");
+  if (!modal || !video) return;
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  modal.hidden = true;
+  if (!$("#drawer").classList.contains("open")) document.body.classList.remove("lock");
+}
 function toast(msg) {
   const el = $("#toast");
   el.textContent = msg;
@@ -930,6 +979,8 @@ function init() {
     $(sel).addEventListener("change", renderGrid);
   });
   $("#grid").addEventListener("click", (e) => {
+    const videoId = e.target.closest("[data-video]")?.dataset.video;
+    if (videoId) { openProductVideo(videoId); return; }
     const thumb = e.target.closest(".thumb.has-swap");
     if (thumb && !e.target.closest("button")) thumb.classList.toggle("show-alt");
     const id = e.target.closest("[data-add]")?.dataset.add;
@@ -945,7 +996,17 @@ function init() {
   $("#cartOpen").addEventListener("click", () => openCart(true));
   $("#cartClose").addEventListener("click", () => openCart(false));
   $("#overlay").addEventListener("click", () => openCart(false));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") openCart(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const modal = $("#videoModal");
+    if (modal && !modal.hidden) { closeProductVideo(); return; }
+    openCart(false);
+  });
+  const videoModal = $("#videoModal");
+  if (videoModal) {
+    videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeProductVideo(); });
+    $("#videoClose").addEventListener("click", closeProductVideo);
+  }
   $("#orderForm").addEventListener("change", (e) => {
     if (e.target.name === "fulfillment") {
       fulfillment = e.target.value === "delivery" ? "delivery" : "pickup";

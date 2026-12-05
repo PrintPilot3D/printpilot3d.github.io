@@ -26,4 +26,4 @@ A push to `main` runs `scripts/security-check.js` before the site is published. 
 
 ## What the page is allowed to load
 
-The Content-Security-Policy tag lets the page load its own files and the Fredoka font from Google Fonts (`fonts.googleapis.com` and `fonts.gstatic.com`). Pictures must come from this site. Scripts must come from this site. Forms on the page do not submit to another address. YouTube, WhatsApp, and the payment page open as normal links in a new tab.
+The Content-Security-Policy tag lets the page load its own files and the Fredoka font from Google Fonts (`fonts.googleapis.com` and `fonts.gstatic.com`). Pictures must come from this site. Product videos must come from this site (`media-src 'self'`). Scripts must come from this site. Forms on the page do not submit to another address. YouTube, WhatsApp, and the payment page open as normal links in a new tab.
