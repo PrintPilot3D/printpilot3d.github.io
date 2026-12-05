@@ -431,6 +431,35 @@
     <video id="productVideo" controls muted playsinline preload="none"></video>
   </div>
 </div>
+<div class="detail-modal" id="detailModal" hidden>
+  <div class="detail-dialog" id="detailDialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="icon-btn detail-close" id="detailClose" type="button" aria-label="Close product">✕</button>
+    <div class="detail-gallery">
+      <div class="detail-stage" id="detailStage">
+        <img id="detailPhoto" alt="">
+        <button type="button" class="gal-arrow gal-prev" id="detailPrev" aria-label="Previous photo">‹</button>
+        <button type="button" class="gal-arrow gal-next" id="detailNext" aria-label="Next photo">›</button>
+      </div>
+      <p class="detail-count" id="detailCount" aria-live="polite"></p>
+      <div class="detail-thumbs" id="detailThumbs"></div>
+      <div class="detail-video" id="detailVideo" hidden></div>
+    </div>
+    <div class="detail-info">
+      <p class="detail-kicker"><span class="badge" id="detailCategory"></span></p>
+      <h2 id="detailTitle"></h2>
+      <p class="detail-colour" id="detailColour"></p>
+      <p class="price" id="detailPrice"></p>
+      <p class="detail-blurb" id="detailBlurb"></p>
+      <p class="detail-note" id="detailNote" hidden></p>
+      <div class="detail-buy">
+        <label>Quantity
+          <input id="detailQty" type="number" min="1" value="1" inputmode="numeric">
+        </label>
+        <button type="button" class="btn btn-primary" id="detailAdd">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</div>
 <noscript><p class="noscript">This shop needs JavaScript to show the prints and the cart.</p></noscript>
 <script src="script.js"></script>
 </body>

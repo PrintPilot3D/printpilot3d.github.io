@@ -75,7 +75,13 @@ const YOUTUBE_LINK = "https://www.youtube.com/@PrintPilot3D-p1t/shorts";
                buy.stripe.com / checkout.stripe.com are used.
    video     – optional shop video, like "videos/ribbed-reindeer.mp4".
                It must be a file on this site. A Watch video button opens it.
+   videos    – optional list of those video files for the product page.
+               Example: videos: ["videos/ribbed-reindeer.mp4"],
+   images    – optional list of every photo for the product page.
+               Example: images: [{ src: "images/phone-stand-side.jpg", alt: "Side view" }],
+               Include side views that are not on the card.
    badge     – optional short label on the photo, like "Christmas".
+   detailNote – optional extra line on the product page.
    blurb     – one short sentence about the print
    example   – true shows an EXAMPLE label.
                Change it to false when this is a real print you are selling.
@@ -100,6 +106,10 @@ const PRODUCTS = [
     imageAlt: "Black 3D-printed phone stand, side view",
     image2: "images/phone-stand-front.jpg",
     image2Alt: "Black 3D-printed phone stand, front view",
+    images: [
+      { src: "images/phone-stand-side.jpg", alt: "Black 3D-printed phone stand, side view" },
+      { src: "images/phone-stand-front.jpg", alt: "Black 3D-printed phone stand, front view" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/xq42IzonC",
     blurb: "Holds a phone upright on a desk.",
     example: false,
@@ -114,6 +124,9 @@ const PRODUCTS = [
     icon: "cube",
     image: "images/spiral-cone-fidget.jpg",
     imageAlt: "Black and white 3D-printed spiral cone fidget toy",
+    images: [
+      { src: "images/spiral-cone-fidget.jpg", alt: "Black and white 3D-printed spiral cone fidget toy" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/HFqSLSHlD",
     blurb: "A satisfying 3D-printed spiral fidget toy. The inner cone twists through the outer spiral.",
     example: false,
@@ -130,6 +143,11 @@ const PRODUCTS = [
     imageAlt: "White 3D-printed click wheel spinner fidget, front view",
     image2: "images/click-wheel-spinner-2.jpg",
     image2Alt: "White 3D-printed click wheel spinner fidget, another front view",
+    images: [
+      { src: "images/click-wheel-spinner-1.jpg", alt: "White 3D-printed click wheel spinner fidget, front view" },
+      { src: "images/click-wheel-spinner-2.jpg", alt: "White 3D-printed click wheel spinner fidget, another front view" },
+      { src: "images/click-wheel-spinner-3.jpg", alt: "White 3D-printed click wheel spinner fidget, side view" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/q-uZy_CC8",
     blurb: "A clicky 3D-printed fidget with a ridged wheel you spin with your thumb.",
     example: false,
@@ -146,6 +164,11 @@ const PRODUCTS = [
     imageAlt: "Orange 3D-printed flip switch fidget, front view",
     image2: "images/flip-switch-fidget-2.jpg",
     image2Alt: "Orange 3D-printed flip switch fidget, another angle",
+    images: [
+      { src: "images/flip-switch-fidget-1.jpg", alt: "Orange 3D-printed flip switch fidget, front view" },
+      { src: "images/flip-switch-fidget-2.jpg", alt: "Orange 3D-printed flip switch fidget, another angle" },
+      { src: "images/flip-switch-fidget-3.jpg", alt: "Orange 3D-printed flip switch fidget, side view" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/q-uZy_CC8",
     blurb: "A pocket-sized 3D-printed fidget with a lever you flick back and forth.",
     example: false,
@@ -162,6 +185,10 @@ const PRODUCTS = [
     imageAlt: "White 3D-printed flexi axolotl, front view",
     image2: "images/flexi-axolotl-2.jpg",
     image2Alt: "White 3D-printed flexi axolotl, another view",
+    images: [
+      { src: "images/flexi-axolotl-1.jpg", alt: "White 3D-printed flexi axolotl, front view" },
+      { src: "images/flexi-axolotl-2.jpg", alt: "White 3D-printed flexi axolotl, another view" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/fyZCAkP2J",
     blurb: "A bendy 3D-printed axolotl with jointed segments that wiggle and flex in your hand.",
     example: false,
@@ -178,6 +205,10 @@ const PRODUCTS = [
     imageAlt: "Tiny white 3D-printed cat figure, front view",
     image2: "images/mini-kitty-2.jpg",
     image2Alt: "Tiny white 3D-printed cat figure, another view",
+    images: [
+      { src: "images/mini-kitty-1.jpg", alt: "Tiny white 3D-printed cat figure, front view" },
+      { src: "images/mini-kitty-2.jpg", alt: "Tiny white 3D-printed cat figure, another view" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/ZHdGntl40",
     blurb: "A tiny 3D-printed cat figure, perfect for your desk or shelf.",
     example: false,
@@ -192,6 +223,9 @@ const PRODUCTS = [
     icon: "cube",
     image: "images/hex-spiral-fidget-1.jpg",
     imageAlt: "White 3D-printed hexagon spiral fidget",
+    images: [
+      { src: "images/hex-spiral-fidget-1.jpg", alt: "White 3D-printed hexagon spiral fidget" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/fyZCAkP2J",
     blurb: "A hexagon spiral fidget that pops up into a cone when you push the middle.",
     example: false,
@@ -206,7 +240,11 @@ const PRODUCTS = [
     icon: "cube",
     image: "images/custom-qr-code-stand-1.jpg",
     imageAlt: "White 3D-printed stand with a black QR code and a small globe",
+    images: [
+      { src: "images/custom-qr-code-stand-1.jpg", alt: "White 3D-printed stand with a black QR code and a small globe" },
+    ],
     payLink: "https://pay.ziina.com/printpilot3d123/xq42IzonC",
+    detailNote: "The QR code link and logo or colours are asked at checkout. Send your logo image on WhatsApp after ordering.",
     blurb: "Your own QR code 3D-printed on a stand, with any logo you want. Great for shops, socials, Wi-Fi or a website.",
     example: false,
   },
@@ -222,7 +260,13 @@ const PRODUCTS = [
     imageAlt: "White 3D-printed ribbed reindeer with branching antlers, front view",
     image2: "images/ribbed-reindeer-2.jpg",
     image2Alt: "White 3D-printed ribbed reindeer, side view",
+    images: [
+      { src: "images/ribbed-reindeer-1.jpg", alt: "White 3D-printed ribbed reindeer with branching antlers, front view" },
+      { src: "images/ribbed-reindeer-2.jpg", alt: "White 3D-printed ribbed reindeer, side view" },
+      { src: "images/ribbed-reindeer-3.jpg", alt: "White 3D-printed ribbed reindeer, back view" },
+    ],
     video: "videos/ribbed-reindeer.mp4",
+    videos: ["videos/ribbed-reindeer.mp4"],
     badge: "Christmas",
     payLink: "https://pay.ziina.com/printpilot3d123/hHuPAq2dc",
     blurb: "A 3D-printed reindeer with a ribbed body, branching antlers and a fluffy tail. A festive decoration for your desk, shelf or tree table.",
@@ -404,7 +448,31 @@ function productImage(p) {
   return safeImage(p && p.image);
 }
 function productVideo(p) {
-  return safeImage(p && p.video);
+  return productVideos(p)[0] || "";
+}
+function productVideos(p) {
+  const raw = Array.isArray(p && p.videos) ? p.videos : (p && p.video ? [p.video] : []);
+  return raw.map((src) => safeImage(src)).filter(Boolean);
+}
+function productGallery(p) {
+  const listed = Array.isArray(p && p.images) ? p.images : [];
+  const items = [];
+  const seen = new Set();
+  const push = (src, alt) => {
+    const safe = safeImage(src);
+    if (!safe || seen.has(safe)) return;
+    seen.add(safe);
+    items.push({ src: safe, alt: alt || `${p.name} photo` });
+  };
+  for (const item of listed) {
+    if (item && typeof item === "object") push(item.src, item.alt);
+    else push(item, "");
+  }
+  if (!items.length) {
+    push(p && p.image, (p && p.imageAlt) || `${p.name}, ${p.colour}`);
+    push(p && p.image2, (p && p.image2Alt) || `${p.name}, another view`);
+  }
+  return items;
 }
 function productArt(p, swap) {
   const src = productImage(p);
@@ -599,13 +667,15 @@ function renderGrid() {
     const sold = stockOf(p) <= 0;
     return `
     <article class="product" data-id="${esc(p.id)}">
-      <div class="thumb ${categoryClass(p.category)}${productImage(p) ? " has-photo" : ""}${safeImage(p.image2) ? " has-swap" : ""}">
-        ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
-        ${p.example ? '<span class="tag">EXAMPLE</span>' : ""}
-        <div class="art">${productArt(p, true)}</div>
-      </div>
+      <a class="card-link" href="#product/${esc(p.id)}">
+        <div class="thumb ${categoryClass(p.category)}${productImage(p) ? " has-photo" : ""}${safeImage(p.image2) ? " has-swap" : ""}">
+          ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}
+          ${p.example ? '<span class="tag">EXAMPLE</span>' : ""}
+          <div class="art">${productArt(p, true)}</div>
+        </div>
+      </a>
       <div class="p-body">
-        <h3>${esc(p.name)}</h3>
+        <h3><a class="name-link" href="#product/${esc(p.id)}">${esc(p.name)}</a></h3>
         <p class="blurb">${esc(p.blurb)}</p>
         <div class="p-meta">${esc(p.category)} · ${esc(p.colour)}</div>
         ${productVideo(p) ? `<button type="button" class="watch" data-video="${esc(p.id)}">Watch video</button>` : ""}
@@ -626,15 +696,18 @@ function cartTotal() {
   return cartLines().reduce((sum, l) => sum + priceOf(l.p) * l.qty, 0);
 }
 
-function addToCart(id) {
+function addToCart(id, count) {
   const p = byId(id);
   if (!p || stockOf(p) <= 0) return;
+  const want = Math.max(1, Math.floor(Number(count) || 1));
   const cur = cart[id] || 0;
-  if (cur >= stockOf(p)) { toast(`Only ${stockOf(p)} in stock`); return; }
-  cart[id] = cur + 1;
+  const room = stockOf(p) - cur;
+  if (room <= 0) { toast(`Only ${stockOf(p)} in stock`); return; }
+  const add = Math.min(want, room);
+  cart[id] = cur + add;
   saveCart();
   renderCart();
-  toast(`Added ${p.name}`);
+  toast(add < want ? `Only ${stockOf(p)} in stock` : (add === 1 ? `Added ${p.name}` : `Added ${add} × ${p.name}`));
   const button = $("#cartOpen");
   button.classList.remove("bump");
   void button.offsetWidth;
@@ -694,13 +767,23 @@ function renderCart() {
         <button type="button" data-inc="${esc(p.id)}" aria-label="Increase ${esc(p.name)}">+</button>
       </div>
     </div>`).join("") : '<p class="cart-empty">Your cart is empty. Add a print from the shop.</p>';
+  refreshDetailBuy();
 }
 
+function pageLocked() {
+  const cartOpen = $("#drawer") && $("#drawer").classList.contains("open");
+  const videoOpen = $("#videoModal") && !$("#videoModal").hidden;
+  const detailOpen = $("#detailModal") && !$("#detailModal").hidden;
+  return cartOpen || videoOpen || detailOpen;
+}
+function syncLock() {
+  document.body.classList.toggle("lock", pageLocked());
+}
 function openCart(open) {
   $("#drawer").classList.toggle("open", open);
   $("#drawer").setAttribute("aria-hidden", String(!open));
   $("#overlay").hidden = !open;
-  document.body.classList.toggle("lock", open);
+  syncLock();
   if (open) $("#cartClose").focus();
 }
 
@@ -922,6 +1005,170 @@ function handleCustom(e) {
 }
 
 let toastTimer;
+let detailId = "";
+let detailIndex = 0;
+let detailGallery = [];
+let detailReturn = null;
+let detailFromClick = false;
+
+function productIdFromHash() {
+  const match = location.hash.match(/^#product\/([a-z0-9-]+)$/i);
+  if (!match) return "";
+  const id = match[1].toLowerCase();
+  return byId(id) ? id : "";
+}
+function stepDetail(delta) {
+  if (detailGallery.length < 2) return;
+  showDetailSlide(detailIndex + delta);
+}
+function showDetailSlide(index) {
+  if (!detailGallery.length) return;
+  const count = detailGallery.length;
+  detailIndex = (index + count) % count;
+  const item = detailGallery[detailIndex];
+  const photo = $("#detailPhoto");
+  photo.hidden = false;
+  photo.src = item.src;
+  photo.alt = item.alt;
+  const counter = $("#detailCount");
+  counter.textContent = count > 1 ? `${detailIndex + 1} / ${count}` : "";
+  $("#detailPrev").hidden = count < 2;
+  $("#detailNext").hidden = count < 2;
+  $("#detailThumbs").querySelectorAll("button").forEach((btn, i) => {
+    const on = i === detailIndex;
+    btn.classList.toggle("on", on);
+    if (on) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
+  });
+}
+function refreshDetailBuy() {
+  const p = byId(detailId);
+  const qty = $("#detailQty");
+  const btn = $("#detailAdd");
+  const modal = $("#detailModal");
+  if (!p || !qty || !btn || !modal || modal.hidden) return;
+  const room = Math.max(0, stockOf(p) - (cart[p.id] || 0));
+  qty.disabled = room <= 0;
+  btn.disabled = room <= 0;
+  btn.textContent = room <= 0 ? "Sold out" : "Add to cart";
+  qty.max = String(Math.max(room, 1));
+  if (room <= 0) qty.value = "0";
+  else if (Number(qty.value) > room || Number(qty.value) < 1) qty.value = "1";
+}
+function showDetail(id) {
+  const p = byId(id);
+  const modal = $("#detailModal");
+  if (!p || !modal) return;
+  if (document.activeElement && document.activeElement !== document.body) detailReturn = document.activeElement;
+  detailId = p.id;
+  detailGallery = productGallery(p);
+  detailIndex = 0;
+  $("#detailTitle").textContent = p.name;
+  $("#detailCategory").textContent = p.category || "";
+  $("#detailColour").textContent = p.colour ? `Colour: ${p.colour}` : "";
+  $("#detailPrice").textContent = money(priceOf(p));
+  $("#detailBlurb").textContent = p.blurb || "";
+  const note = $("#detailNote");
+  note.textContent = p.detailNote || "";
+  note.hidden = !p.detailNote;
+  const thumbs = $("#detailThumbs");
+  thumbs.replaceChildren();
+  thumbs.hidden = detailGallery.length < 2;
+  detailGallery.forEach((item, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "detail-thumb";
+    btn.setAttribute("aria-label", `Show photo ${i + 1}`);
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    btn.appendChild(img);
+    btn.addEventListener("click", () => showDetailSlide(i));
+    thumbs.appendChild(btn);
+  });
+  const photo = $("#detailPhoto");
+  if (!detailGallery.length) {
+    photo.hidden = true;
+    photo.removeAttribute("src");
+    $("#detailCount").textContent = "";
+    $("#detailPrev").hidden = true;
+    $("#detailNext").hidden = true;
+  } else {
+    showDetailSlide(0);
+  }
+  const slot = $("#detailVideo");
+  slot.replaceChildren();
+  const src = productVideos(p)[0];
+  if (!src) slot.hidden = true;
+  else {
+    slot.hidden = false;
+    const video = document.createElement("video");
+    video.controls = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.preload = "none";
+    video.poster = detailGallery[0] ? detailGallery[0].src : "";
+    video.src = src;
+    slot.appendChild(video);
+  }
+  const qty = $("#detailQty");
+  qty.value = "1";
+  modal.hidden = false;
+  syncLock();
+  refreshDetailBuy();
+  $("#detailClose").focus();
+}
+function hideDetail() {
+  const modal = $("#detailModal");
+  if (!modal || modal.hidden) return;
+  const video = modal.querySelector("video");
+  if (video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+  modal.hidden = true;
+  detailId = "";
+  detailGallery = [];
+  detailFromClick = false;
+  syncLock();
+  if (detailReturn && detailReturn.isConnected) detailReturn.focus();
+  detailReturn = null;
+}
+function requestCloseDetail() {
+  if (!productIdFromHash()) { hideDetail(); return; }
+  if (!detailFromClick) {
+    history.replaceState(null, "", location.pathname + location.search);
+    hideDetail();
+    return;
+  }
+  detailFromClick = false;
+  const hash = location.hash;
+  let settled = false;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    window.removeEventListener("hashchange", finish);
+    clearTimeout(timer);
+  };
+  window.addEventListener("hashchange", finish);
+  const timer = setTimeout(() => {
+    finish();
+    if (location.hash === hash) {
+      history.replaceState(null, "", location.pathname + location.search);
+      hideDetail();
+    }
+  }, 300);
+  history.back();
+}
+function syncDetail() {
+  const id = productIdFromHash();
+  if (id) showDetail(id);
+  else hideDetail();
+}
 function openProductVideo(id) {
   const p = byId(id);
   const src = productVideo(p);
@@ -932,7 +1179,7 @@ function openProductVideo(id) {
   video.poster = productImage(p);
   video.src = src;
   modal.hidden = false;
-  document.body.classList.add("lock");
+  syncLock();
   $("#videoClose").focus();
 }
 function closeProductVideo() {
@@ -943,7 +1190,7 @@ function closeProductVideo() {
   video.removeAttribute("src");
   video.load();
   modal.hidden = true;
-  if (!$("#drawer").classList.contains("open")) document.body.classList.remove("lock");
+  syncLock();
 }
 function toast(msg) {
   const el = $("#toast");
@@ -973,18 +1220,24 @@ function init() {
   renderReviews();
   renderGrid();
   renderCart();
+  syncDetail();
 
   ["#search", "#categoryFilter", "#priceFilter", "#sort"].forEach((sel) => {
     $(sel).addEventListener("input", renderGrid);
     $(sel).addEventListener("change", renderGrid);
   });
   $("#grid").addEventListener("click", (e) => {
-    const videoId = e.target.closest("[data-video]")?.dataset.video;
-    if (videoId) { openProductVideo(videoId); return; }
-    const thumb = e.target.closest(".thumb.has-swap");
-    if (thumb && !e.target.closest("button")) thumb.classList.toggle("show-alt");
-    const id = e.target.closest("[data-add]")?.dataset.add;
-    if (id) addToCart(id);
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      e.stopPropagation();
+      addToCart(add.dataset.add);
+      return;
+    }
+    const videoBtn = e.target.closest("[data-video]");
+    if (videoBtn) {
+      e.stopPropagation();
+      openProductVideo(videoBtn.dataset.video);
+    }
   });
   $("#cartItems").addEventListener("click", (e) => {
     const t = e.target.closest("button");
@@ -997,11 +1250,64 @@ function init() {
   $("#cartClose").addEventListener("click", () => openCart(false));
   $("#overlay").addEventListener("click", () => openCart(false));
   document.addEventListener("keydown", (e) => {
+    const detail = $("#detailModal");
+    const detailOpen = detail && !detail.hidden;
+    if (detailOpen && e.key === "Tab") {
+      const dialog = $("#detailDialog");
+      const nodes = [...dialog.querySelectorAll("a, button, input, video")].filter((el) => !el.disabled && !el.closest("[hidden]"));
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    if (detailOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.target.closest("input, textarea, select, video")) {
+      e.preventDefault();
+      stepDetail(e.key === "ArrowRight" ? 1 : -1);
+      return;
+    }
     if (e.key !== "Escape") return;
-    const modal = $("#videoModal");
-    if (modal && !modal.hidden) { closeProductVideo(); return; }
+    const videoModal = $("#videoModal");
+    if (videoModal && !videoModal.hidden) { closeProductVideo(); return; }
+    if (detailOpen) { requestCloseDetail(); return; }
     openCart(false);
   });
+  window.addEventListener("hashchange", syncDetail);
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a.card-link, a.name-link");
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = ((link.hash || "").match(/^#product\/([a-z0-9-]+)$/i) || [])[1];
+    if (!id || !byId(id.toLowerCase())) return;
+    e.preventDefault();
+    detailFromClick = true;
+    const next = "#product/" + id.toLowerCase();
+    if (location.hash.toLowerCase() === next) showDetail(id.toLowerCase());
+    else location.hash = next.slice(1);
+  });
+  const detailModal = $("#detailModal");
+  if (detailModal) {
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) requestCloseDetail(); });
+    $("#detailClose").addEventListener("click", requestCloseDetail);
+    $("#detailPrev").addEventListener("click", () => stepDetail(-1));
+    $("#detailNext").addEventListener("click", () => stepDetail(1));
+    $("#detailAdd").addEventListener("click", () => addToCart(detailId, $("#detailQty").value));
+    const stage = $("#detailStage");
+    let swipe = null;
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (!swipe) return;
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - swipe.x;
+      const dy = touch.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      stepDetail(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
   const videoModal = $("#videoModal");
   if (videoModal) {
     videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeProductVideo(); });
